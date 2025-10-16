@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<!-- 外側ページをズーム不可にする -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ジョージくん表示</title>
+<style>
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  background-color: #f2f2f7;
+  margin: 0;
+  padding: 10px;
+  text-align: center;
+  color: #000;
+}
+
+/* 見出しの濃い青 */
+h3 {
+  color: #0052cc;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-align: left;
+  margin-left: 10px;
+}
+
+/* 路線選択ボタン */
+button {
+  display: block;
+  margin: 0 auto 10px auto;
+  background-color: #007aff;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 8px 14px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #0060d0;
+}
+
+/* iframe全体を固定 */
+.iframe-wrapper {
+  width: 100%;
+  height: calc(100vh - 100px);
+  overflow: hidden;
+  position: relative;
+}
+
+/* iframe中身がズームされても見た目変わらないように固定 */
+.iframe-wrapper iframe {
+  width: 90%;
+  height: 90%;
+  border: none;
+  background-color: #f2f2f7;
+  transform: scale(1);
+  transform-origin: 0 0;
+  pointer-events: auto;
+}
+</style>
+</head>
+<body>
+
+<h3>列車位置情報案内システム ジョージくん</h3>
+<button onclick="history.back()">路線選択</button>
+
+<div class="iframe-wrapper">
+  <iframe
+    src="https://george-doredore.jrkyushu.co.jp/jrqSEN2.html#EKINO---"
+    sandbox="allow-scripts allow-same-origin"
+  ></iframe>
+</div>
+
+</body>
+</html>
